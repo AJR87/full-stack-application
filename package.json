@@ -1,0 +1,21 @@
+{
+  "name": "full-stack-application",
+  "version": "0.0.1",
+  "description": "user messaging application",
+  "keywords": [
+    "messaging",
+    "node"
+  ],
+  "license": "ISC",
+  "author": "arthur",
+  "type": "module",
+  "main": "app.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "ejs": "^5.0.2",
+    "express": "^5.2.1",
+    "express-session": "^1.19.0"
+  }
+}
