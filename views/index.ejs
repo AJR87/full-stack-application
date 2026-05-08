@@ -5,21 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
 </head>
+
 <body>
-    <h1>
-        <%=`hello world ${name}`%>
-    </h1>
-    <h2>
-        hello world <%= name + " " + surname %>
-    </h2>
-    <h3>
-        <%= inputName + " " + inputFood %>
-    </h3> 
-    <form action="/john" method="post">
-        <input type="text" name="food" placeholder="Food">
-        <input type="text" name="name" placeholder="Name">
+    <form action="/add" method="post">
+        <input type="text" name="userName" placeholder="Username">
+        <input type="text" name="Email" placeholder="Email">
+        <input type="text" name="Password" placeholder="Password">
         <button type="submit">
-            fjfjfjf
+            Create Account
         </button>        
     </form>
 </body>
