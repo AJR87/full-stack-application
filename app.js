@@ -1,11 +1,26 @@
 import express, {urlencoded} from 'express'
 import { loadEnvFile } from 'node:process';
 import { DatabaseSync } from 'node:sqlite';
+import session from 'express-session';
+import memorystore from 'memorystore';
+import {randomBytes} from 'node:crypto';
 
 loadEnvFile();
 
 const app = express()
-app.use(urlencoded({extended:false}))
+const MemoryStore = memorystore(session);
+
+app.use(session({
+  cookie: { maxAge: 86400000 },
+  store: new MemoryStore({
+    checkPeriod: 86400000 // prune expired entries every 24h
+  }),
+  resave: false,
+  saveUninitialized: false,
+  secret: randomBytes(32).toString('hex'),
+}));
+
+app.use(urlencoded())
 
 app.set('view engine', 'ejs');
 
@@ -42,16 +57,23 @@ try {
   process.exit(1);
 }
 
+function requireLogin(req, res, next) {
+if (req.session.userID) return next(); 
+res.redirect('/');
+
+}
+
 app.get('/', (req, res) => {
   try {
     const rows = db.prepare('SELECT user_ID, userName, Email, Password FROM user ORDER BY user_ID DESC').all();
-    console.log(rows)
-    res.render('index', { users: rows});
+    res.render('index', { users: rows, error : null});
   } catch (err) {
     console.error(err);
     return res.status(500).send('Database error: ' + err);
   }
 });
+
+
 
 app.post('/add', (req, res) => {
   const {userName, Email, Password } = req.body;
@@ -67,6 +89,47 @@ app.post('/add', (req, res) => {
     return res.status(500).send('Database error');
   }
 });
+
+app.post('/logout', (req, res) =>{
+  req.session.destroy(() => res.redirect('/'));
+})
+
+app.post('/login', (req, res) =>{
+  //check that there is a matching user
+    // Get email and password from the request body (sent via the form)
+  const { Email, Password } = req.body;
+  //check user has input an email and password
+  if (!Email || !Password) {
+    return res.render('index', { error: 'Email and password are required' });
+  }
+
+  // If no email or password send error data to be displayed on the login page
+
+  // Try to match the login data with a database query.
+  //if there isnt a matching username display error message
+  // If the user exists and the password is correct, create a user session and redirect to the home page
+  try {
+    const row = db.prepare('SELECT * FROM user WHERE Email = ? AND Password = ?').get(Email, Password)
+    if (!row) {
+      return res.render('index', { error: 'Invalid email or password' });
+    };
+    //if there is a matching username send the user to chatroom
+    req.session.userID = row.user_ID;
+    req.session.userName = row.userName;
+    res.redirect('/chat');
+  } catch (err) {
+    console.error(err);
+    return res.status(500).send('Database error');
+  }
+
+
+})
+
+app.get('/chat', requireLogin, (req, res) =>{
+  
+  res.render('chat', {userName: req.session.userName});
+  
+})
 
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
