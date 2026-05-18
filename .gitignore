@@ -46,3 +46,4 @@ yarn.lock
 *.sql
 *.db
 *.sqlite
+*.sqlite-*

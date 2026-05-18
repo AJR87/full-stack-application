@@ -1,25 +1,47 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" type="text/css" href="/css/style.css">
+  <title>Document</title>
 </head>
 
 <body>
-    <h1> hello <%= userName %> </h1>
-    <h1>chatroom</h1>
-      <ul>
-        <li>hello</li>
-      </ul>
-      <form action="">
- <label for="message">Input Message:</label><br>
+  <header>
+  <h1> hello <%= userName %>
+  </h1>
+  <form action = "/logout" method = "POST" class="logoutform">
+    <button>Logout</button>
+  </form>
+  </header>
+  <main class="mainchat">
+     <h1>chatroom</h1>
+  <div class="chat">
+  <% if (messages.length > 0) { %>
+  <ul> 
+        <% messages.map(message => { %>
+         <li><%=message.messageContent %>: <%=message.timeSent%>: <%=message.userName%></li>
+        <% }) %>
+        </ul> 
+  <% } else { %>
+    <p class="empty">No message yet. Add one now!</p>
+  <% } %>
+  
 
-<textarea name="message" rows="10" cols="30">
+  <form action="/message" method="POST" class="form2">
+    <label for="message">Input Message:</label><br>
+
+    <textarea name="message" rows="10" cols="30">
 The cat was playing in the garden.
 </textarea>
 
-  <button type="submit">submit</button>
-      </form>
+    <button type="submit">submit</button>
+  </form>
+  
+  </div>
+  </main>
 </body>
+
 </html>

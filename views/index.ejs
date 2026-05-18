@@ -4,13 +4,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    <link rel="stylesheet" type="text/css" href="/css/style.css">
 </head>
 
 <body>
-      <% if (error) { %>
+    <main>  
+        <% if (error) { %>
     <p style="color: red;"><%= error %></p>
       <% } %>
-    <form action="/add" method="post">
+    <div class="indexdiv">
+      <section>
+      <form action="/add" method="post" class="indexform">
         <input type="text" name="userName" placeholder="Username">
         <input type="email" name="Email" placeholder="Email">
         <input type="password" name="Password" placeholder="Password">
@@ -18,12 +22,18 @@
             Create Account
         </button>        
     </form>
-    <form action="/login" method="post">
+    </section>
+    
+    <section>
+    <form action="/login" method="post" class="indexform">
         <input type="email" name="Email" placeholder="Email">
         <input type="password" name="Password" placeholder="Password">
         <button type="submit">
             Login
         </button>        
     </form>
+    </section>
+    </div>
+</main>
 </body>
 </html>
