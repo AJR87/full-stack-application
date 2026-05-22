@@ -6,7 +6,13 @@ import memorystore from 'memorystore';
 import {createHash, randomBytes} from 'node:crypto';
 
 
-loadEnvFile();
+try {
+  loadEnvFile();
+} catch (e) {
+  if (e.code !== 'ENOENT') {
+    throw e;
+  }
+}
 
 
 const app = express()
